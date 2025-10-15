@@ -1,0 +1,7 @@
+{
+    "scripts": [
+        "create path (sling:OrderedFolder) /content/dam/AEMasAcloudService",
+        "create path (nt:unstructured) /content/dam/AEMasAcloudService/jcr:content",
+        "set properties on /content/dam/AEMasAcloudService/jcr:content\n  set cq:conf{String} to /conf/AEMasAcloudService\n  set jcr:title{String} to \"AEM as a Cloud Service\"\nend"
+    ]
+}

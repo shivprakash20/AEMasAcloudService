@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/AEMasAcloudService" mode="merge"/>
+    <filter root="/content/AEMasAcloudService" mode="merge"/>
+    <filter root="/content/dam/AEMasAcloudService" mode="merge">
+        <exclude pattern="/content/dam/AEMasAcloudService(/.*)?"/>
+        <include pattern="/content/dam/AEMasAcloudService/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/AEMasAcloudService/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/AEMasAcloudService" mode="merge"/>
+</workspaceFilter>
