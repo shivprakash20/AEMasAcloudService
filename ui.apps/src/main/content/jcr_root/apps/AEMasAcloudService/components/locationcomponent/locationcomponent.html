@@ -1,0 +1,36 @@
+<div class="location-component-wrapper">
+  <div class="location-title">
+    <h1>${properties.title}</h1>
+  </div>
+
+  <div class="location-container">
+    <!-- Pickup Location Input Group -->
+    <div class="input-wrapper">
+      <img class="location-icon pickup-icon" width="30" height="30"
+        src="https://img.icons8.com/forma-regular-filled-sharp/24/marker.png" alt="pickup" />
+      <input id="pickup" aria-label="pickup" type="text" name="pickup"
+        placeholder="${properties.pickupLocation @ context='text'}" class="input-field pickup-input" autocomplete="off">
+    </div>
+
+    <!-- Drop Location Input Group -->
+    <div class="input-wrapper">
+      <img class="location-icon drop-icon" width="30" height="30"
+        src="https://img.icons8.com/ios-glyphs/30/worldwide-location.png" alt="drop" />
+      <input id="drop" aria-label="drop" type="text" name="drop"
+        placeholder="${properties.dropLocation @ context='text'}" class="input-field drop-input" autocomplete="off">
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" aria-label="distance-calculator" class="distance-calculator">
+      ${properties.distanceCalculator @ context='text'}
+    </button>
+  </div>
+</div>
+
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html">
+  <sly data-sly-call="${clientlib.all @ categories='location.component'}"></sly>
+</sly>
+
+<sly data-sly-use.templates="core/wcm/components/commons/v1/templates.html">
+  <sly data-sly-call="${templates.placeholder @ classAppend='cmp-locator', placeholderName='Locator Component'}" />
+</sly>
