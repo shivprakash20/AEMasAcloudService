@@ -77,6 +77,16 @@
                             <type>zip</type>
                             <target>/apps/AEMasAcloudService-packages/application/install</target>
                         </embedded>
+                        <embedded>
+                            <groupId>org.apache.servicemix.bundles</groupId>
+                            <artifactId>org.apache.servicemix.bundles.solr-solrj</artifactId>
+                            <target>/apps/AEMasAcloudService-packages/application/install</target>
+                        </embedded>
+                        <embedded>
+                            <groupId>org.apache.servicemix.bundles</groupId>
+                            <artifactId>org.apache.servicemix.bundles.zookeeper</artifactId>
+                            <target>/apps/AEMasAcloudService-packages/application/install</target>
+                        </embedded>
                     </embeddeds>
                 </configuration>
             </plugin>

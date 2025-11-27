@@ -1,0 +1,5 @@
+{
+    "scripts":[
+        "create service user learningsysuser\r\n\r\nset principal ACL for learningsysuser\r\nallow jcr:all on /\r\nend"
+    ]
+}
