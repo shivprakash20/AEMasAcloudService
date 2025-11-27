@@ -20,7 +20,8 @@ import java.util.*;
         immediate = true,
         property = {
                 ResourceChangeListener.PATHS + "=/content/AEMasAcloudService/us/en",
-                ResourceChangeListener.CHANGES + "=ADDED"
+                ResourceChangeListener.CHANGES + "=ADDED",
+                ResourceChangeListener.CHANGES + "=REMOVED"
         }
 )
 @ServiceDescription("Listener for page creation in /content/AEMasAcloudService/us/en")
@@ -58,40 +59,48 @@ public class PageCreateResourceChangeListener implements ResourceChangeListener 
 
                 LOG.info("ResourceChange Event: type={} path={}", change.getType(), change.getPath());
 
-                // Only on create
-                if (change.getType() != ResourceChange.ChangeType.ADDED) {
-                    continue;
-                }
-
                 String changedPath = change.getPath();
 
-                // Only react when the root jcr:content for page is created
-                // This avoids firing for every inner component like /title, /par, etc.
-                if (!changedPath.endsWith("/jcr:content")) {
-                    LOG.debug("Skipping change for non-root content node: {}", changedPath);
-                    continue;
+                // Handle CREATE
+                if (change.getType() == ResourceChange.ChangeType.ADDED) {
+                    // Only react when the root jcr:content for page is created
+                    if (!changedPath.endsWith("/jcr:content")) {
+                        LOG.debug("Skipping change for non-root content node: {}", changedPath);
+                        continue;
+                    }
+
+                    Page page = pageManager.getContainingPage(changedPath);
+                    if (page == null) {
+                        LOG.warn("No containing page found for path {}", changedPath);
+                        continue;
+                    }
+
+                    String pagePath = page.getPath();
+
+                    if (!processedPagePaths.add(pagePath)) {
+                        LOG.debug("Page {} already processed in this event batch. Skipping", pagePath);
+                        continue;
+                    }
+
+                    String pageTitle = page.getTitle() != null ? page.getTitle() : "";
+                    String pageName = page.getName();
+
+                    LOG.info("Indexing Page ⇒ path={}, title={}, name={}", pagePath, pageTitle, pageName);
+
+                    pageIndexingService.indexPage(pagePath, pageTitle, pageName);
                 }
+                // Handle DELETE
+                else if (change.getType() == ResourceChange.ChangeType.REMOVED) {
+                    String pagePath = changedPath;
 
-                Page page = pageManager.getContainingPage(changedPath);
-                if (page == null) {
-                    LOG.warn("No containing page found for path {}", changedPath);
-                    continue;
+                    if (!processedPagePaths.add(pagePath)) {
+                        LOG.debug("Page {} already processed in this event batch. Skipping.", pagePath);
+                        continue;
+                    }
+
+                    LOG.info("Deleting indexed page: path={}", pagePath);
+                    pageIndexingService.deleteIndexedPage(pagePath);
                 }
-
-                String pagePath = page.getPath();
-
-                // Make sure we only index each page ONCE PER BATCH of changes
-                if (!processedPagePaths.add(pagePath)) {
-                    LOG.debug("Page {} already processed in this event batch. Skipping.", pagePath);
-                    continue;
-                }
-
-                String pageTitle = page.getTitle() != null ? page.getTitle() : "";
-                String pageName = page.getName();
-
-                LOG.info("Indexing Page ⇒ path={}, title={}, name={}", pagePath, pageTitle, pageName);
-
-                pageIndexingService.indexPage(pagePath, pageTitle, pageName);
             }
 
         } catch (Exception e) {

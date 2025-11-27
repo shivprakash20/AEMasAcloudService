@@ -48,4 +48,28 @@ public class PageIndexingServiceImpl implements PageIndexingService {
             LOG.error("Unexpected exception while indexing page: {}", pagePath, e);
         }
     }
+
+    @Override
+    public void deleteIndexedPage(String id) {
+
+        LOG.info("Deleting Solr indexed page with ID: {}", id);
+
+        try (SolrClient solrClient = new HttpSolrClient.Builder(SOLR_COLLECTION_URL).build()) {
+
+            // Delete by ID
+            solrClient.deleteById(id);
+
+            // Commit changes
+            solrClient.commit(true, true);
+
+            LOG.info("Successfully deleted indexed page from Solr. ID: {}", id);
+
+        } catch (SolrServerException e) {
+            LOG.error("Solr server exception while deleting page ID: {}", id, e);
+        } catch (IOException e) {
+            LOG.error("IO exception while deleting page ID: {}", id, e);
+        } catch (Exception e) {
+            LOG.error("Unexpected exception while deleting page ID: {}", id, e);
+        }
+    }
 }
