@@ -43,7 +43,7 @@ public class CitySearchServlet extends SlingSafeMethodsServlet {
         }
 
         try {
-            String solrUrl = solrService.getBaseUrl() + "/select?q=city_name:*" + query + "*&wt=json";
+            String solrUrl = solrService.getCitiesBaseUrl()+ "/select?q=city_name:*" + query + "*&wt=json";
             URL url = new URL(solrUrl);
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestMethod("GET");

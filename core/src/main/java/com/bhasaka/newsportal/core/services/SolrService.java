@@ -9,15 +9,21 @@ import org.osgi.service.metatype.annotations.Designate;
 @Designate(ocd = SolrConfig.class)
 @Component(service = SolrService.class, immediate = true)
 public class SolrService {
-    private String baseUrl;
+    private String citiesBaseUrl;
+    private String pageBaseUrl;
 
     @Activate
     @Modified
     protected void activate(SolrConfig config) {
-        this.baseUrl = config.baseUrl();
+        this.citiesBaseUrl = config.citiesBaseUrl();
+        this.pageBaseUrl = config.pageBaseUrl();
     }
 
-    public String getBaseUrl() {
-        return baseUrl;
+    public String getCitiesBaseUrl() {
+        return citiesBaseUrl;
+    }
+
+    public String getPageBaseUrl() {
+        return pageBaseUrl;
     }
 }

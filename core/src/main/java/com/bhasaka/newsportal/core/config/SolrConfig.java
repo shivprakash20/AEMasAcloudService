@@ -10,8 +10,14 @@ import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 public @interface SolrConfig {
 
     @AttributeDefinition(
-        name = "Solr Base URL",
+        name = "Cities Collection Solr Base URL",
         description = "The base URL for Solr queries (e.g., http://localhost:8983/solr/cities)"
     )
-    String baseUrl() default "http://localhost:8983/solr/cities";
+    String citiesBaseUrl() default "http://localhost:8983/solr/cities";
+
+    @AttributeDefinition(
+            name = "Page Collection Solr Base URL",
+            description = "The base URL for Solr queries (e.g., http://localhost:8983/solr/page_collection)"
+    )
+    String pageBaseUrl() default "http://localhost:8983/solr/page_collection";
 }
