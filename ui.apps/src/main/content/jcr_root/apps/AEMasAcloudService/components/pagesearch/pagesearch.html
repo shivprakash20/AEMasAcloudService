@@ -1,0 +1,28 @@
+<div class="pagesearch-component-wrapper">
+  <div class="pagesearch-title">
+    <h1>${properties.title}</h1>
+  </div>
+
+  <div class="pagesearch-container">
+    <!-- Page Search Input Group -->
+    <div class="input-wrapper">
+      <img class="pagesearch-icon" width="30" height="30"
+           src="https://img.icons8.com/color/48/overview-pages-1.png" alt="overview-pages"/>
+      <input id="pagesearch-id" aria-label="pagesearch" type="text" name="pagesearch"
+        placeholder="${properties.searchPlaceholder @ context='text'}" class="input-field pagesearch-input" autocomplete="off">
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <button type="submit" aria-label="pagesearch-navigator" class="pagesearch-navigator">
+    ${properties.pageNavigator @ context='text'}
+  </button>
+</div>
+
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html">
+  <sly data-sly-call="${clientlib.all @ categories='pagesearch.component'}"></sly>
+</sly>
+
+<sly data-sly-use.templates="core/wcm/components/commons/v1/templates.html">
+  <sly data-sly-call="${templates.placeholder @ classAppend='cmp-pagesearch', placeholderName='Page Search Component'}" />
+</sly>
